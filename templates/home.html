@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hotel Booking</title>
+</head>
+<body>
+    <h1>Available Rooms</h1>
+    {% for room in rooms %}
+        <div>
+            <h3>{{ room.name }}</h3>
+            <p>Price: ${{ room.price }}</p>
+            <form method="POST" action="{{ url_for('book_room', room_id=room.id) }}">
+                <input type="text" name="guest_name" placeholder="Your Name" required>
+                <input type="date" name="check_in" required>
+                <input type="date" name="check_out" required>
+                <button type="submit">Book</button>
+            </form>
+        </div>
+    {% endfor %}
+</body>
+</html>
